@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ConnectHub - My Profile</title>
+
+    <link rel="stylesheet" href="profile.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="profile-navbar">
+        <div class="brand">
+            <div class="brand-icon">C</div>
+            <h2>ConnectHub</h2>
+        </div>
+
+        <div class="navbar-actions">
+            <a href="home.html">
+                <i class="fas fa-house"></i> Home
+            </a>
+
+            <button id="logoutBtn">
+                <i class="fas fa-right-from-bracket"></i> Logout
+            </button>
+        </div>
+    </header>
+
+    <main class="profile-container">
+
+        <!-- COVER IMAGE -->
+        <section class="profile-cover">
+            <div class="cover-overlay">
+                <h2>Your Space. Your Story.</h2>
+                <p>Welcome to your ConnectHub profile.</p>
+            </div>
+        </section>
+
+        <!-- PROFILE DETAILS -->
+        <section class="profile-details">
+
+            <div class="profile-top">
+
+                <img
+                    id="profileImage"
+                    src="https://ui-avatars.com/api/?name=User&background=7541df&color=fff"
+                    alt="Profile Picture"
+                >
+
+                <div class="profile-main-info">
+                    <h1 id="profileName">Loading...</h1>
+                    <p id="profileUsername">@username</p>
+                    <p id="profileBio">Welcome to my ConnectHub profile!</p>
+                </div>
+
+                <button id="editProfileBtn" class="edit-profile-btn">
+                    <i class="fas fa-pen"></i> Edit Profile
+                </button>
+
+            </div>
+
+            <!-- STATISTICS -->
+            <div class="profile-statistics">
+
+                <div class="stat-box">
+                    <strong id="postsCount">0</strong>
+                    <span>Posts</span>
+                </div>
+
+                <div class="stat-box">
+                    <strong id="followersCount">0</strong>
+                    <span>Followers</span>
+                </div>
+
+                <div class="stat-box">
+                    <strong id="followingCount">0</strong>
+                    <span>Following</span>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- POSTS -->
+        <section class="profile-posts-section">
+
+            <div class="profile-section-heading">
+                <h2><i class="fas fa-images"></i> My Posts</h2>
+                <span>Your published moments</span>
+            </div>
+
+            <div id="profilePosts" class="profile-posts">
+
+                <div class="loading-message">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    Loading your posts...
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- EDIT PROFILE MODAL -->
+    <div id="editModal" class="modal">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h2>Edit Profile</h2>
+
+                <button id="closeModalBtn" type="button">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <form id="editProfileForm">
+
+                <label for="editName">Full Name</label>
+                <input
+                    type="text"
+                    id="editName"
+                    maxlength="50"
+                    required
+                >
+
+                <label for="editUsername">Username</label>
+                <input
+                    type="text"
+                    id="editUsername"
+                    maxlength="30"
+                    required
+                >
+
+                <label for="editBio">Bio</label>
+                <textarea
+                    id="editBio"
+                    rows="4"
+                    maxlength="250"
+                    placeholder="Tell people about yourself..."
+                ></textarea>
+
+                <label for="editProfileImage">Profile Picture</label>
+                <input
+                    type="file"
+                    id="editProfileImage"
+                    accept="image/*"
+                >
+
+                <button type="submit" id="saveProfileBtn">
+                    <i class="fas fa-save"></i> Save Changes
+                </button>
+
+            </form>
+
+            <p id="profileMessage"></p>
+
+        </div>
+
+    </div>
+
+    <script src="profile.js"></script>
+
+</body>
+</html>

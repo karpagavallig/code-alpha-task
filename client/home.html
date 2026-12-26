@@ -1,0 +1,283 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ConnectHub - Social Media</title>
+
+    <link rel="stylesheet" href="home.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+
+        <div class="logo">
+            <h2>Connect<span>Hub</span></h2>
+        </div>
+
+        <div class="nav-menu">
+            <a href="home.html" class="active">
+                <i class="fas fa-house"></i> Home
+            </a>
+        </div>
+
+        <div class="nav-right">
+
+            <img
+                id="navProfileImage"
+                src="https://ui-avatars.com/api/?name=User"
+                alt="Profile"
+                class="nav-avatar"
+            >
+
+            <button id="logoutBtn" class="logout-btn">
+                <i class="fas fa-right-from-bracket"></i>
+                Logout
+            </button>
+
+        </div>
+
+    </header>
+
+    <!-- DASHBOARD -->
+    <main class="dashboard">
+
+        <!-- LEFT SIDEBAR -->
+        <aside class="left-sidebar">
+
+            <div class="profile-card">
+
+                <img
+                    id="sidebarProfileImage"
+                    src="https://ui-avatars.com/api/?name=User"
+                    alt="Profile"
+                >
+
+                <h3 id="sidebarName">ConnectHub User</h3>
+
+                <p id="sidebarUsername">@user</p>
+
+                <div class="profile-stats">
+
+                    <div>
+                        <strong id="sidebarPostsCount">0</strong>
+                        <span>Posts</span>
+                    </div>
+
+                    <div>
+                        <strong id="sidebarFollowersCount">0</strong>
+                        <span>Followers</span>
+                    </div>
+
+                    <div>
+                        <strong id="sidebarFollowingCount">0</strong>
+                        <span>Following</span>
+                    </div>
+
+                </div>
+
+                <a href="profile.html" class="view-profile-btn">
+                    View Profile
+                </a>
+
+            </div>
+
+            <div class="sidebar-menu">
+
+                <a href="home.html" class="active">
+                    <i class="fas fa-house"></i>
+                    Home Feed
+                </a>
+
+                <a href="#">
+                    <i class="fas fa-user-group"></i>
+                    Friends
+                </a>
+
+                <a href="#">
+                    <i class="fas fa-message"></i>
+                    Messages
+                </a>
+
+                <a href="#">
+                    <i class="fas fa-bookmark"></i>
+                    Saved Posts
+                </a>
+
+                <a href="#">
+                    <i class="fas fa-gear"></i>
+                    Settings
+                </a>
+
+            </div>
+
+        </aside>
+
+        <!-- MAIN FEED -->
+        <section class="feed-section">
+
+            <!-- STORIES -->
+            <div class="stories-card">
+
+                <h3>Stories</h3>
+
+                <div class="stories-list">
+
+                    <div class="story">
+                        <div class="story-avatar add-story">
+                            <i class="fas fa-plus"></i>
+                        </div>
+                        <span>Your Story</span>
+                    </div>
+
+                    <div class="story">
+                        <img src="https://i.pravatar.cc/100?img=25" alt="Priya">
+                        <span>Priya</span>
+                    </div>
+
+                    <div class="story">
+                        <img src="https://i.pravatar.cc/100?img=12" alt="Arun">
+                        <span>Arun</span>
+                    </div>
+
+                    <div class="story">
+                        <img src="https://i.pravatar.cc/100?img=44" alt="Divya">
+                        <span>Divya</span>
+                    </div>
+
+                    <div class="story">
+                        <img src="https://i.pravatar.cc/100?img=15" alt="Rahul">
+                        <span>Rahul</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- CREATE POST -->
+            <div class="create-post-card">
+
+                <div class="create-post-top">
+
+                    <img
+                        id="postProfileImage"
+                        src="https://ui-avatars.com/api/?name=User"
+                        alt="Your Profile"
+                    >
+
+                    <textarea
+                        id="postText"
+                        placeholder="What's on your mind?"
+                        rows="3"
+                    ></textarea>
+
+                </div>
+
+                <div id="imagePreview" class="image-preview"></div>
+
+                <div class="create-post-actions">
+
+                    <label for="postImage" class="photo-btn">
+                        <i class="fas fa-image"></i>
+                        Photo
+                    </label>
+
+                    <input
+                        type="file"
+                        id="postImage"
+                        accept="image/*"
+                        hidden
+                    >
+
+                    <button id="publishPostBtn" class="publish-btn">
+                        Publish Post
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- FEED HEADING -->
+            <div class="feed-heading">
+
+                <h2>Latest Posts</h2>
+
+                <select id="feedFilter">
+                    <option value="latest">Latest</option>
+                    <option value="popular">Popular</option>
+                </select>
+
+            </div>
+
+            <!-- POSTS -->
+            <div id="postsContainer">
+
+                <div class="empty-feed">
+                    <p>Loading posts...</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- RIGHT SIDEBAR -->
+        <aside class="right-sidebar">
+
+            <!-- PEOPLE YOU MAY KNOW -->
+            <div class="suggestions-card">
+
+                <div class="section-heading">
+                    <h3>People You May Know</h3>
+                    <a href="#">See all</a>
+                </div>
+
+                <div id="suggestionsContainer">
+
+                    <p class="suggestions-loading">
+                        Loading people...
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- COMMUNITY -->
+            <div class="community-card">
+
+                <h3>ConnectHub Community</h3>
+
+                <p>
+                    Connect with people, share your creativity,
+                    and discover something new every day.
+                </p>
+
+                <div class="community-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+
+            </div>
+
+        </aside>
+
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 ConnectHub. Connect. Share. Discover.</p>
+    </footer>
+
+    <script src="home.js"></script>
+
+</body>
+</html>
